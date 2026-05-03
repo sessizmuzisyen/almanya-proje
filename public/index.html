@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almanya'da Alinacaklar</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Almanya'da Alinacaklar</h1>
+    <div class="online-badge">
+      <span class="dot"></span>
+      <span id="onlineCount">0</span> kisi online
+    </div>
+  </header>
+
+  <main>
+    <div class="cards" id="cards">
+      <div class="card" data-person="Sonat" onclick="selectPerson('Sonat')">
+        <div class="card-icon">S</div>
+        <div class="card-name">Sonat</div>
+        <div class="card-count" id="count-Sonat">0 not</div>
+      </div>
+      <div class="card" data-person="Ebru" onclick="selectPerson('Ebru')">
+        <div class="card-icon">E</div>
+        <div class="card-name">Ebru</div>
+        <div class="card-count" id="count-Ebru">0 not</div>
+      </div>
+      <div class="card" data-person="Barış" onclick="selectPerson('Barış')">
+        <div class="card-icon">B</div>
+        <div class="card-name">Baris</div>
+        <div class="card-count" id="count-Barış">0 not</div>
+      </div>
+    </div>
+
+    <div class="notes-panel" id="notesPanel">
+      <button class="back-btn" onclick="goBack()" aria-label="Geri don">&larr; Geri</button>
+      <h2 id="panelTitle"></h2>
+
+      <div class="input-area">
+        <input type="text" id="noteInput" placeholder="Yeni not yaz..." maxlength="1000" autocomplete="off">
+        <button id="saveBtn" onclick="addNote()">Kaydet</button>
+      </div>
+
+      <ul class="notes-list" id="notesList"></ul>
+      <p class="empty-msg" id="emptyMsg">Henuz not eklenmedi.</p>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
